@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env.local
+.env.*.local
+.DS_Store
+node_modules
+frontend-mobile/node_modules
+frontend-web/node_modules
+*.lock

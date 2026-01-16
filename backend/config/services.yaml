@@ -1,0 +1,33 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  # App namespace: register services automatically
+  App\:
+    resource: '../src/*'
+    exclude: '../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}'
+
+  # Ensure controllers are registered as services and can receive arguments
+  App\Presentation\Controller\:
+    resource: '../src/Presentation/Controller'
+    tags: ['controller.service_arguments']
+    public: true
+
+  # Doctrine repository implementation (kept for future use)
+  App\Infrastructure\Persistence\Doctrine\DoctrineBookRepository:
+    autowire: true
+
+  # In-memory repository used for development / when Doctrine mapping is absent
+  App\Infrastructure\Persistence\InMemoryBookRepository:
+    autowire: true
+  # Bind interface to implementation (use in-memory implementation by default)
+  App\Domain\Repository\IBookRepository: '@App\Infrastructure\Persistence\InMemoryBookRepository'
+
+  # In-memory review repository
+  # File-backed review repository (shared between processes)
+  App\Infrastructure\Persistence\FileReviewRepository:
+    autowire: true
+
+  App\Domain\Repository\IReviewRepository: '@App\Infrastructure\Persistence\FileReviewRepository'

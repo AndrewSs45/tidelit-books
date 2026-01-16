@@ -1,0 +1,4 @@
+api_platform:
+  version: 1.0.0
+  title: "Tidelit Books API"
+  description: "REST API for managing books and reviews"
