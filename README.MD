@@ -20,3 +20,6 @@ Debido a la restricción de tiempo (24h), se priorizó la arquitectura y la docu
    ```bash
    docker-compose exec api php bin/console doctrine:migrations:migrate --no-interaction
    docker-compose exec api php bin/console doctrine:fixtures:load --no-interaction
+
+##  🎞️ Video Presentación
+https://drive.google.com/file/d/1GnfjdBZOB2NMkwSLqPNblHgXaOsAEP_F/view?usp=sharing
