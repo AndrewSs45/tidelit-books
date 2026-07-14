@@ -17,7 +17,7 @@
         "doctrine/migrations": "^3.6",
         "doctrine/doctrine-migrations-bundle": "^3.2",
         "nelmio/cors-bundle": "^2.4",
-        "api-platform/core": "^3.2",
+        "api-platform/core": "^4.3",
         "symfony/http-foundation": "^6.4",
         "symfony/routing": "^6.4",
         "symfony/serializer": "^6.4",
