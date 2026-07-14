@@ -59,16 +59,28 @@ class BookService
         );
     }
 
-    public function searchBooks(string $query): array
+    public function searchBooks(string $query, int $page = 1, int $limit = 20): array
     {
-        $allBooks = $this->getAllBooks();
-        $query = strtolower($query);
+        $books = $this->bookRepository->search($query, $page, $limit);
+        $bookDTOs = [];
 
-        return array_filter($allBooks, function (BookDTO $book) use ($query) {
-            return strpos(strtolower($book->title), $query) !== false ||
-                   strpos(strtolower($book->author), $query) !== false ||
-                   strpos(strtolower($book->isbn), $query) !== false;
-        });
+        foreach ($books as $book) {
+            $bookDTOs[] = new BookDTO(
+                $book->getId(),
+                $book->getIsbn()->getValue(),
+                $book->getTitle(),
+                $book->getAuthor(),
+                $book->getDescription(),
+                $book->getCoverUrl(),
+                $book->getAverageRating(),
+                $book->getReviewCount(),
+                $book->getViewCount(),
+                $book->getCreatedAt(),
+                $book->getUpdatedAt()
+            );
+        }
+
+        return $bookDTOs;
     }
 
     public function incrementViewCount(int $bookId): void

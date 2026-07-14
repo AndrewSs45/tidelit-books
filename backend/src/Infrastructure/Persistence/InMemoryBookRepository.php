@@ -61,4 +61,16 @@ class InMemoryBookRepository implements IBookRepository
             }
         }
     }
+
+    public function search(string $query, int $page = 1, int $limit = 20): array
+    {
+        $query = strtolower($query);
+        $filtered = array_filter($this->books, function (Book $book) use ($query) {
+            return strpos(strtolower($book->getTitle()), $query) !== false ||
+                   strpos(strtolower($book->getAuthor()), $query) !== false ||
+                   strpos(strtolower($book->getIsbn()->getValue()), $query) !== false;
+        });
+
+        return array_slice(array_values($filtered), ($page - 1) * $limit, $limit);
+    }
 }
