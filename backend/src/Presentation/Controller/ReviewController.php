@@ -5,6 +5,7 @@ namespace App\Presentation\Controller;
 use App\Application\Service\ReviewService;
 use App\Application\Validator\ReviewValidator;
 use App\Application\DTO\Request\CreateReviewRequest;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,7 +17,8 @@ class ReviewController extends AbstractController
 {
     public function __construct(
         private ReviewService $reviewService,
-        private ReviewValidator $reviewValidator
+        private ReviewValidator $reviewValidator,
+        private LoggerInterface $logger
     ) {
     }
 
@@ -33,10 +35,10 @@ class ReviewController extends AbstractController
                 'count' => count($data),
             ]);
         } catch (\Exception $e) {
+            $this->logger->error($e->getMessage(), ['exception' => $e]);
             return $this->json([
                 'success' => false,
                 'message' => 'Error fetching reviews',
-                'error' => $e->getMessage(),
             ], 500);
         }
     }
@@ -79,15 +81,16 @@ class ReviewController extends AbstractController
                 'data' => $reviewDTO->toArray(),
             ], 201);
         } catch (BookNotFoundException $e) {
+            $this->logger->warning($e->getMessage(), ['exception' => $e]);
             return $this->json([
                 'success' => false,
-                'message' => $e->getMessage(),
+                'message' => 'Book not found',
             ], 404);
         } catch (\Exception $e) {
+            $this->logger->error($e->getMessage(), ['exception' => $e]);
             return $this->json([
                 'success' => false,
                 'message' => 'Error creating review',
-                'error' => $e->getMessage(),
             ], 500);
         }
     }
@@ -110,10 +113,10 @@ class ReviewController extends AbstractController
                 'data' => $review->toArray(),
             ]);
         } catch (\Exception $e) {
+            $this->logger->error($e->getMessage(), ['exception' => $e]);
             return $this->json([
                 'success' => false,
                 'message' => 'Error fetching review',
-                'error' => $e->getMessage(),
             ], 500);
         }
     }
@@ -131,10 +134,10 @@ class ReviewController extends AbstractController
                 'count' => count($data),
             ]);
         } catch (\Exception $e) {
+            $this->logger->error($e->getMessage(), ['exception' => $e]);
             return $this->json([
                 'success' => false,
                 'message' => 'Error fetching reviews',
-                'error' => $e->getMessage(),
             ], 500);
         }
     }
@@ -159,10 +162,10 @@ class ReviewController extends AbstractController
                 'message' => 'Review deleted successfully',
             ], 200);
         } catch (\Exception $e) {
+            $this->logger->error($e->getMessage(), ['exception' => $e]);
             return $this->json([
                 'success' => false,
                 'message' => 'Error deleting review',
-                'error' => $e->getMessage(),
             ], 500);
         }
     }

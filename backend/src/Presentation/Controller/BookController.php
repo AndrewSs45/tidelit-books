@@ -3,6 +3,7 @@
 namespace App\Presentation\Controller;
 
 use App\Application\Service\BookService;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -12,7 +13,8 @@ use Symfony\Component\Routing\Annotation\Route;
 class BookController extends AbstractController
 {
     public function __construct(
-        private BookService $bookService
+        private BookService $bookService,
+        private LoggerInterface $logger
     ) {
     }
 
@@ -36,10 +38,10 @@ class BookController extends AbstractController
                 'count' => count($data),
             ]);
         } catch (\Exception $e) {
+            $this->logger->error($e->getMessage(), ['exception' => $e]);
             return $this->json([
                 'success' => false,
                 'message' => 'Error fetching books',
-                'error' => $e->getMessage(),
             ], 500);
         }
     }
@@ -65,10 +67,10 @@ class BookController extends AbstractController
                 'data' => $book->toArray(),
             ]);
         } catch (\Exception $e) {
+            $this->logger->error($e->getMessage(), ['exception' => $e]);
             return $this->json([
                 'success' => false,
                 'message' => 'Error fetching book',
-                'error' => $e->getMessage(),
             ], 500);
         }
     }
