@@ -4,8 +4,13 @@ namespace App\Domain\Entity;
 
 use App\Domain\ValueObject\Rating;
 use App\Domain\ValueObject\ReviewComment;
+use Doctrine\ORM\Mapping as ORM;
 use DateTime;
 
+#[ORM\Entity]
+#[ORM\Table(name: 'review')]
+#[ORM\Index(name: 'review_book_idx', columns: ['book_id'])]
+#[ORM\Index(name: 'review_created_idx', columns: ['created_at'])]
 class Review
 {
     private int $id;

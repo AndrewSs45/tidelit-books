@@ -5,8 +5,12 @@ namespace App\Domain\Entity;
 use App\Domain\ValueObject\ISBN;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
 use DateTime;
 
+#[ORM\Entity]
+#[ORM\Table(name: 'book')]
+#[ORM\Index(name: 'search_idx', columns: ['title'])]
 class Book
 {
     private int $id;
